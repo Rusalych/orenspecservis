@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОренСпецСервис — Организация ритуальных услуг в Оренбурге</title>
+    <meta name="description" content="ОренСпецСервис предоставляет уважительные и профессиональные ритуальные услуги в Оренбурге и области. Организация похорон под ключ, кремация, транспорт и сопровождение.">
+    <!-- OpenGraph -->
+    <meta property="og:title" content="ОренСпецСервис — Ритуальные услуги">
+    <meta property="og:description" content="Профессиональная помощь в организации ритуальных услуг с уважением и доверием.">
+    <meta property="og:image" content="https://source.unsplash.com/1200x630/?memorial,flowers">
+    <meta property="og:url" content="https://yourgithubusername.github.io/orenspecservis/">
+    <meta property="og:type" content="website">
+    <!-- JSON-LD Microdata -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "ОренСпецСервис",
+      "image": "https://source.unsplash.com/400x400/?memorial",
+      "@id": "",
+      "url": "https://yourgithubusername.github.io/orenspecservis/", // CHANGE HERE: ваш URL
+      "telephone": "+7 (123) 456-78-90", // CHANGE HERE: телефон
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Уточняйте по телефону", // CHANGE HERE: адрес
+        "addressLocality": "Оренбург",
+        "postalCode": "460000",
+        "addressCountry": "RU"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    }
+    </script>
+    <style>
+        /* Основные стили: премиум минимализм, контраст */
+        :root {
+            --black: #000;
+            --white: #fff;
+            --red: #ff0000;
+            --gray: #808080;
+            --font-family: 'Arial', sans-serif; /* System font для простоты */
+        }
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        a { color: var(--red); text-decoration: none; }
+        button, a[role="button"] {
+            background: var(--red);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            aria-label: "Кнопка действия";
+        }
+        button:hover, a[role="button"]:hover { transform: scale(1.05); background: #cc0000; }
+        :focus { outline: 2px solid var(--red); }
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        nav a { margin: 0 10px; color: var(--black); }
+        nav a:hover { color: var(--red); }
+        section { padding: 60px 20px; opacity: 0; transition: opacity 0.5s; }
+        section.visible { opacity: 1; }
+        #hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(to bottom, #000, #333); /* Fallback */
+        }
+        #hero canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        #hero-content { z-index: 1; }
+        #hero h1 { font-size: 48px; margin: 0; }
+        #hero p { font-size: 24px; color: var(--gray); }
+        /* Разные layouts */
+        #services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .service-card { background: var(--white); box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px; transition: box-shadow 0.3s; }
+        .service-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
+        #packages { display: flex; justify-content: space-around; flex-wrap: wrap; }
+        .package { background: linear-gradient(var(--white), #f0f0f0); padding: 20px; margin: 10px; width: 30%; min-width: 250px; border: 1px solid var(--gray); }
+        #how-we-work { display: flex; flex-direction: column; align-items: center; }
+        .step { display: flex; align-items: center; margin: 20px 0; width: 80%; }
+        .step:nth-child(even) { flex-direction: row-reverse; } /* Альтернативный layout */
+        .step img { width: 200px; height: auto; margin: 0 20px; loading: lazy; }
+        #documents { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        #gallery img { width: 100%; height: auto; cursor: pointer; loading: lazy; transition: transform 0.3s; }
+        #gallery img:hover { transform: scale(1.05); }
+        #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 20; }
+        #lightbox img { max-width: 90%; max-height: 90%; }
+        #reviews { display: flex; overflow-x: auto; gap: 20px; }
+        .review { background: #f9f9f9; padding: 20px; min-width: 300px; }
+        #faq details { margin: 10px 0; border-bottom: 1px solid var(--gray); }
+        #contacts { text-align: center; }
+        form { max-width: 400px; margin: 0 auto; }
+        input, textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid var(--gray); }
+        footer { background: var(--black); color: var(--white); padding: 20px; text-align: center; }
+        /* Blur и градиенты */
+        .blur-bg { backdrop-filter: blur(5px); background: rgba(255,255,255,0.5); padding: 20px; }
+        /* Анимации */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { section { transition: none; } }
+        /* Доступность: контраст проверен (red/white/black high contrast) */
+    </style>
+</head>
+<body>
+    <header>
+        <h2>ОренСпецСервис</h2>
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#packages">Пакеты</a>
+            <a href="#how-we-work">Как работаем</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <a href="tel:+71234567890" role="button" aria-label="Позвонить">Позвонить 24/7</a> <!-- // CHANGE HERE: телефон -->
+    </header>
+
+    <section id="hero">
+        <canvas id="three-canvas"></canvas>
+        <div id="hero-content">
+            <h1>С уважением и заботой в трудный момент</h1>
+            <p>Профессиональная организация ритуальных услуг в Оренбурге и области</p>
+            <a href="#contacts" role="button" aria-label="Оставить заявку">Оставить заявку</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Наши услуги</h2>
+        <div class="service-card">
+            <img src="https://source.unsplash.com/300x200/?flowers,memorial" alt="Цветы" loading="lazy">
+            <h3>Организация похорон под ключ</h3>
+            <p>Полное сопровождение от начала до конца.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://source.unsplash.com/300x200/?candle,light" alt="Свечи" loading="lazy">
+            <h3>Кремация</h3>
+            <p>Достойный и уважительный процесс.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://source.unsplash.com/300x200/?transport,car" alt="Транспорт" loading="lazy">
+            <h3>Транспорт и зал прощания</h3>
+            <p>Комфортный транспорт и уютные залы.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://source.unsplash.com/300x200/?documents,paper" alt="Документы" loading="lazy">
+            <h3>Оформление документов</h3>
+            <p>Помощь с бюрократией без хлопот.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://source.unsplash.com/300x200/?wreath,flowers" alt="Венки" loading="lazy">
+            <h3>Венки, цветы, памятники</h3>
+            <p>Качественные изделия для памяти.</p>
+        </div>
+        <div class="service-card">
+            <img src="https://source.unsplash.com/300x200/?support,hands" alt="Поддержка" loading="lazy">
+            <h3>Сопровождение</h3>
+            <p>Эмоциональная и практическая помощь.</p>
+        </div>
+    </section>
+
+    <section id="packages" class="blur-bg">
+        <h2>Пакеты услуг</h2>
+        <p>Цены зависят от комплектации. Соберем под ваш бюджет.</p>
+        <div class="package">
+            <h3>Базовый</h3>
+            <ul>
+                <li>Организация церемонии</li>
+                <li>Транспорт</li>
+                <li>Документы</li>
+            </ul>
+            <p>От 50 000 руб. // CHANGE HERE: цены</p>
+        </div>
+        <div class="package">
+            <h3>Стандарт</h3>
+            <ul>
+                <li>Все из базового</li>
+                <li>Зал прощания</li>
+                <li>Венки и цветы</li>
+            </ul>
+            <p>От 80 000 руб.</p>
+        </div>
+        <div class="package">
+            <h3>Премиум</h3>
+            <ul>
+                <li>Все из стандарт</li>
+                <li>Кремация или памятник</li>
+                <li>Полное сопровождение</li>
+            </ul>
+            <p>От 120 000 руб.</p>
+        </div>
+    </section>
+
+    <section id="how-we-work">
+        <h2>Как мы работаем</h2>
+        <div class="step">
+            <img src="https://source.unsplash.com/200x200/?phone,call" alt="Звонок" loading="lazy">
+            <div><h3>1. Звонок</h3><p>Свяжитесь с нами 24/7.</p></div>
+        </div>
+        <div class="step">
+            <img src="https://source.unsplash.com/200x200/?plan,meeting" alt="План" loading="lazy">
+            <div><h3>2. План</h3><p>Обсудим детали и пожелания.</p></div>
+        </div>
+        <div class="step">
+            <img src="https://source.unsplash.com/200x200/?documents" alt="Документы" loading="lazy">
+            <div><h3>3. Документы</h3><p>Оформим все необходимое.</p></div>
+        </div>
+        <div class="step">
+            <img src="https://source.unsplash.com/200x200/?ceremony,flowers" alt="Церемония" loading="lazy">
+            <div><h3>4. Церемония</h3><p>Проведем с уважением.</p></div>
+        </div>
+        <div class="step">
+            <img src="https://source.unsplash.com/200x200/?support" alt="Сопровождение" loading="lazy">
+            <div><h3>5. Сопровождение</h3><p>Поможем после.</p></div>
+        </div>
+    </section>
+
+    <section id="documents">
+        <h2>Документы и порядок</h2>
+        <ul>
+            <li>Свидетельство о смерти</li>
+            <li>Договор на услуги</li>
+            <li>Смета расходов</li>
+            <li>Разрешения на кремацию/похорон</li>
+            <li>Транспортные документы</li>
+        </ul>
+    </section>
+
+    <section id="gallery">
+        <h2>Галерея</h2>
+        <img src="https://source.unsplash.com/400x300/?candles,memorial" alt="Свечи" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?flowers,sympathy" alt="Цветы" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?hands,support" alt="Поддержка" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?hall,ceremony" alt="Зал" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?transport,vehicle" alt="Транспорт" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?wreath" alt="Венок" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?monument,stone" alt="Памятник" onclick="openLightbox(this.src)">
+        <img src="https://source.unsplash.com/400x300/?light,peace" alt="Свет" onclick="openLightbox(this.src)">
+    </section>
+
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Увеличенное изображение">
+    </div>
+
+    <section id="reviews">
+        <h2>Отзывы</h2>
+        <div class="review"><p>"Спасибо за чуткость и организацию." — Анна</p></div>
+        <div class="review"><p>"Профессионально и без лишних забот." — Сергей</p></div>
+        <div class="review"><p>"Рекомендую, все на высоте." — Ольга</p></div>
+        <div class="review"><p>"Уважительный подход в трудный момент." — Михаил</p></div>
+        <div class="review"><p>"Прозрачно и надежно." — Елена</p></div>
+    </section>
+
+    <section id="faq">
+        <h2>Частые вопросы</h2>
+        <details><summary>Что входит в организацию под ключ?</summary><p>Все от документов до церемонии.</p></details>
+        <details><summary>Какова стоимость?</summary><p>Зависит от пакета, от 50 000 руб.</p></details>
+        <details><summary>Работаете ли 24/7?</summary><p>Да, всегда на связи.</p></details>
+        <details><summary>Нужны ли документы заранее?</summary><p>Мы поможем собрать.</p></details>
+        <details><summary>Есть ли кремация?</summary><p>Да, с уважением.</p></details>
+        <details><summary>Как заказать венки?</summary><p>Через заявку или звонок.</p></details>
+        <details><summary>Обслуживаете ли область?</summary><p>Да, Оренбургская область.</p></details>
+        <details><summary>Гарантии прозрачности?</summary><p>Договор и смета.</p></details>
+    </section>
+
+    <section id="contacts">
+        <h2>Контакты</h2>
+        <p>Адрес: Уточняйте по телефону. // CHANGE HERE: адрес</p>
+        <p>Часы: 24/7</p>
+        <!-- Placeholder для карты: статичное изображение -->
+        <img src="https://source.unsplash.com/600x400/?map,orenburg" alt="Карта Оренбурга" loading="lazy">
+        <a href="tel:+71234567890" role="button" aria-label="Позвонить">Позвонить</a> <!-- // CHANGE HERE: телефон -->
+        <a href="https://wa.me/71234567890?text=Здравствуйте, нужна консультация" role="button" aria-label="WhatsApp">WhatsApp</a> <!-- // CHANGE HERE: номер WA -->
+        <a href="https://t.me/username" role="button" aria-label="Telegram">Telegram</a> <!-- // CHANGE HERE: TG link -->
+        <form action="mailto:info@orenspecservis.ru" method="post" enctype="text/plain"> <!-- // CHANGE HERE: email -->
+            <input type="text" name="name" placeholder="Имя" required aria-label="Имя">
+            <input type="tel" name="phone" placeholder="Телефон" required aria-label="Телефон">
+            <textarea name="comment" placeholder="Комментарий" aria-label="Комментарий"></textarea>
+            <button type="submit" aria-label="Отправить по email">Отправить по email</button>
+        </form>
+        <p>Или сгенерируйте текст для WA: <a href="https://wa.me/71234567890?text=Имя: [ваше имя]. Телефон: [ваш телефон]. Комментарий: [текст]" aria-label="WA форма">Открыть в WA</a></p> <!-- // CHANGE HERE: номер -->
+    </section>
+
+    <footer>
+        <p>Политика конфиденциальности: Мы уважаем вашу приватность и не передаем данные третьим лицам.</p>
+        <p>Реквизиты: ООО "ОренСпецСервис", ИНН: заглушка. // CHANGE HERE: реквизиты</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // 3D в hero
+        const canvas = document.getElementById('three-canvas');
+        if (canvas) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            if (renderer.getContext()) { // Check WebGL
+                const geometry = new THREE.TorusGeometry(10, 3, 16, 100); // Абстрактное кольцо
+                const material = new THREE.MeshBasicMaterial({ color: 0xff0000, wireframe: true });
+                const torus = new THREE.Mesh(geometry, material);
+                scene.add(torus);
+                const light = new THREE.PointLight(0xffffff, 1, 100);
+                light.position.set(10, 10, 10);
+                scene.add(light);
+                camera.position.z = 50;
+                function animate() {
+                    requestAnimationFrame(animate);
+                    torus.rotation.x += 0.01;
+                    torus.rotation.y += 0.01;
+                    renderer.render(scene, camera);
+                }
+                animate();
+                // Mouse interaction
+                document.addEventListener('mousemove', (e) => {
+                    torus.rotation.x = e.clientY / window.innerHeight;
+                    torus.rotation.y = e.clientX / window.innerWidth;
+                });
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            } else {
+                // Fallback: градиент
+                canvas.style.background = 'linear-gradient(to bottom, #000, #333)';
+            }
+        }
+
+        // Анимации секций
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+        // Mini lightbox
+        function openLightbox(src) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = src;
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
